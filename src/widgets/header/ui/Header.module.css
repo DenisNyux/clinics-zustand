@@ -1,0 +1,14 @@
+.wrap {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.header {
+  font-family: var(--font-ibmplex-mono), monospace;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--foreground);
+  margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}

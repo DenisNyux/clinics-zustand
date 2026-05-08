@@ -1,0 +1,21 @@
+.main {
+  max-width: var(--max-width-page);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.back {
+  align-self: flex-start;
+  font-size: var(--font-size-md);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}

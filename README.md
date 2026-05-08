@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# clinics-schedule-zustand
 
-## Getting Started
+Пет-проект: поиск медицинских учреждений на Next.js 16 + Zustand. Используется для сравнения Zustand с Redux.
 
-First, run the development server:
+## Возможности
+
+- Страница поиска со списком учреждений
+- Фильтры: тип, район, метро
+- Страница детальной информации по каждому учреждению
+- Синхронизация URL и фильтра по типу
+- Express mock-бэкенд 
+
+## Стек
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Zustand (управление состоянием)
+- CSS Modules
+- Express (mock-сервер)
+
+## Запуск
+
+Требуется Node.js (по требованиям Next 16) и Yarn.
 
 ```bash
-npm run dev
-# or
+yarn install
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`yarn dev` запускает одновременно Next.js (`http://localhost:3000`) и mock API (`http://localhost:3001`) через `concurrently`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Скрипты
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `yarn dev` — Next.js + mock-сервер
+- `yarn build` — production-сборка
+- `yarn start` — запуск production-сервера
+- `yarn lint` — ESLint
 
-## Learn More
+## Mock API
 
-To learn more about Next.js, take a look at the following resources:
+- Базовый URL: `http://localhost:3001/api`
+- Эндпоинты: `GET /institutions`, `GET /institutions/:id`, `GET /subway_stations`, `GET /types`, `GET /districts`
+- Данные хранятся в `server/json/*.json`
+- `GET /institutions` принимает query-параметры `type`, `district`, `subway`, `search` (фильтрация на сервере, не на фронтенде)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Архитектура (Feature-Sliced Design)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Слои в `src/`:
 
-## Deploy on Vercel
+- `app/` — только роутинг Next.js (`layout.tsx`, сегменты маршрутов)
+- `views/` — полностраничные композиции (FSD-слой `pages`; переименован, потому что Next.js сканирует `src/pages/` для Pages Router)
+- `widgets/` — крупные самодостаточные UI-блоки (хедер, форма фильтров, список учреждений, страница клиники)
+- `features/` — реализации продуктовых фич (filter-subway, filter-type, filter-district, search-institutions, find-institutions, institution-card)
+- `entities/` — бизнес-сущности + глобальный Zustand-стор (institution, subway-station, institution-type, district, store)
+- `shared/` — переиспользуемые блоки (примитив select, слой запросов)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Поток данных
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+Серверный fetch → пропсы → инициализация Zustand → рендер UI
+Изменение фильтра на клиенте → запрос API → обновление Zustand → рендер UI
+```
+
+- Первоначальная загрузка учреждений и словарей идёт серверно в `app/layout.tsx` (читает URL через `headers()`, чтобы засеять фильтр типа из slug-а)
+- Провайдер гидратирует стор серверными данными один раз на запрос
+- Все обновления фильтров идут через Zustand-стор (без локального form-state в компонентах)
+- Кнопка «Найти» коммитит pending-фильтры → `applied*` → запускает запрос + push в URL
+
+## Zustand-стор
+
+Расположен в `src/entities/store/`. Состояние фильтров разделено на:
+
+- pending: `search`, `subway`, `type`, `district` — выбор пользователя в форме
+- applied: `appliedSearch`, `appliedSubway`, `appliedType`, `appliedDistrict` — коммитятся по «Найти», управляют хедером, URL и запросом
+- словари + результаты: `*Options`, `institutions`
+
+Next.js + Zustand  заведены по доке https://zustand.docs.pmnd.rs/learn/guides/nextjs

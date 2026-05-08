@@ -1,0 +1,62 @@
+.card {
+  width: 100%;
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.subtitle {
+  font-size: var(--font-size-md);
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+.title {
+  font-family: var(--font-ibmplex-mono), monospace;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+.address {
+  font-size: var(--font-size-md);
+  margin: 0;
+}
+
+.stations,
+.phones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.station {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-md);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.125rem;
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.minutes {
+  margin-left: auto;
+  color: rgba(0, 0, 0, 0.6);
+}
