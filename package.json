@@ -6,6 +6,7 @@
     "dev": "concurrently \"next dev\" \"node server/index.mjs\"",
     "build": "next build",
     "start": "next start",
+    "test": "node --test server/api.test.mjs",
     "lint": "eslint"
   },
   "dependencies": {

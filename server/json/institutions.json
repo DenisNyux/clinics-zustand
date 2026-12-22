@@ -1,0 +1,302 @@
+{
+  "code": "SUCCESS",
+  "data": [
+
+      {
+        "id": 28560228304,
+
+        "name": "ГБУЗ «ГП № 212 ДЗМ» Филиал № 6",
+        "point": { "lon": 37.401813, "lat": 55.642931 },
+        "phones": ["+79878887766", "+79878887755"],
+        "main_address": "г. Москва, улица Юлиана Семенова, д.2",
+        "type": {
+          "name": "Городская поликлиника",
+          "id": 39,
+          "slug": "gorodskie-polikliniki"
+        },
+        "subway_stations": [
+          {
+            "act": true,
+            "distance": 1.278,
+            "minutes": 15,
+            "name": "Солнцево",
+            "id": 570,
+            "priority": 0,
+            "subway_lines": [{ "color": "FFCD1C", "name": "Солнцевская" }],
+            "slug": "solncevo"
+          }
+        ],
+        "district": { "name": "Солнцево", "id": 107, "slug": "rayon-solncevo" }
+      },
+      {
+        "id": 28565305821,
+
+        "name": "ГБУЗ «ДГП № 132 ДЗМ» Филиал №2",
+        "point": { "lon": 37.401813, "lat": 55.642931 },
+        "phones": [],
+        "main_address": "г. Москва, улица Юлиана Семенова, д.2",
+        "type": {
+          "name": "Детская городская поликлиника",
+          "id": 40,
+          "slug": "detskie-gorodskie-polikliniki"
+        },
+        "subway_stations": [
+          {
+            "act": true,
+            "distance": 1.278,
+            "minutes": 15,
+            "name": "Солнцево",
+            "id": 570,
+            "priority": 0,
+            "subway_lines": [{ "color": "FFCD1C", "name": "Солнцевская" }],
+            "slug": "solncevo"
+          }
+        ],
+        "district": { "name": "Солнцево", "id": 107, "slug": "rayon-solncevo" }
+      },
+      {
+        "id": 11771428,
+
+        "name": "ГБУЗ «ГКБ им. В.В. Вересаева» ЖК №9 Д",
+        "point": { "lon": 37.571995, "lat": 55.818027 },
+        "phones": ["+74994505581"],
+        "main_address": "г. Москва, Дмитровское шоссе, д.13, к.3",
+        "type": {
+          "name": "Женская консультация",
+          "id": 46,
+          "slug": "zhenskie-konsultatsii"
+        },
+        "subway_stations": [
+          {
+            "act": true,
+            "distance": 0.347,
+            "minutes": 4,
+            "name": "Тимирязевская",
+            "id": 479,
+            "priority": 0,
+            "subway_lines": [
+              { "color": "ADACAC", "name": "Серпуховско-Тимирязевская" },
+              { "color": "006DA8", "name": "Монорельс" }
+            ],
+            "slug": "timiryazevskaya"
+          },
+          {
+            "act": true,
+            "distance": 1.61,
+            "minutes": 19,
+            "name": "Дмитровская",
+            "id": 478,
+            "priority": 0,
+            "subway_lines": [
+              { "color": "ADACAC", "name": "Серпуховско-Тимирязевская" }
+            ],
+            "slug": "dmitrovskaya"
+          },
+          {
+            "act": true,
+            "distance": 1.756,
+            "minutes": 21,
+            "name": "Фонвизинская",
+            "id": 556,
+            "priority": 0,
+            "subway_lines": [
+              { "color": "BED12C", "name": "Люблинско-Дмитровская" }
+            ],
+            "slug": "fonvizinskaya"
+          }
+        ],
+        "district": {
+          "name": "Тимирязевский",
+          "id": 47,
+          "slug": "timiryazevskiy-rayon"
+        }
+      },
+      {
+        "id": 11768353,
+
+        "name": "ГБУЗ «ГКБ им. В.В. Вересаева» ЖК №6 Н",
+        "point": { "lon": 37.511424, "lat": 55.794037 },
+        "phones": ["+74994505581"],
+        "main_address": "г. Москва, Новопесчаная улица, д.23, к.2",
+        "type": {
+          "name": "Женская консультация",
+          "id": 46,
+          "slug": "zhenskie-konsultatsii"
+        },
+        "subway_stations": [
+          {
+            "act": true,
+            "distance": 1.399,
+            "minutes": 17,
+            "name": "Сокол",
+            "id": 489,
+            "priority": 0,
+            "subway_lines": [{ "color": "4FB04F", "name": "Замоскворецкая" }],
+            "slug": "sokol"
+          },
+          {
+            "act": true,
+            "distance": 1.837,
+            "minutes": 22,
+            "name": "Октябрьское Поле",
+            "id": 428,
+            "priority": 0,
+            "subway_lines": [
+              { "color": "943E90", "name": "Таганско-Краснопресненская" }
+            ],
+            "slug": "oktyabrskoe-pole"
+          },
+          {
+            "act": true,
+            "distance": 1.953,
+            "minutes": 23,
+            "name": "Аэропорт",
+            "id": 427,
+            "priority": 0,
+            "subway_lines": [{ "color": "4FB04F", "name": "Замоскворецкая" }],
+            "slug": "aeroport"
+          }
+        ],
+        "district": { "name": "Сокол", "id": 40, "slug": "rayon-sokol" }
+      },
+      {
+        "id": 11792953,
+
+        "name": "Государственное бюджетное учреждение здравоохранения города Москвы \"Центр медицинской профилактики Департамента здравоохранения города Москвы\" Кабинет иммунопрофилактики ДГП 120 филиал 2",
+        "point": { "lon": 37.868883, "lat": 55.741868 },
+        "phones": ["+79167415153"],
+        "main_address": "г. Москва, Новокосинская улица, д.36А",
+        "type": {
+          "name": "Центры медицинские",
+          "id": 103,
+          "slug": "tsentry-meditsinskie"
+        },
+        "subway_stations": [
+          {
+            "act": true,
+            "distance": 0.73,
+            "minutes": 9,
+            "name": "Новокосино",
+            "id": 467,
+            "priority": 0,
+            "subway_lines": [{ "color": "FFCD1C", "name": "Калининская" }],
+            "slug": "novokosino"
+          }
+        ],
+        "district": {
+          "name": "Новокосино",
+          "id": 103246090,
+          "slug": "novokosino"
+        }
+      },
+      {
+        "id": 11799103,
+
+        "name": "Государственное бюджетное учреждение здравоохранения города Москвы \"Центр медицинской профилактики Департамента здравоохранения города Москвы\" Кабинет иммунопрофилактики \"Троицкая городская больница\"",
+        "point": { "lon": 37.47662, "lat": 55.563997 },
+        "phones": ["+79266938143"],
+        "main_address": "г. Москва, внутригородская территория поселение Сосенское, поселок Коммунарка, Фитаревская улица, д.27, с.1",
+        "type": {
+          "name": "Центры медицинские",
+          "id": 103,
+          "slug": "tsentry-meditsinskie"
+        },
+        "subway_stations": [
+          {
+            "act": true,
+            "distance": 0.94,
+            "minutes": 11,
+            "name": "Коммунарка",
+            "id": 609,
+            "priority": 0,
+            "subway_lines": [{ "color": "E42313", "name": "Сокольническая" }],
+            "slug": "kommunarka"
+          }
+        ],
+        "district": {
+          "name": "Сосенское",
+          "id": 103336090,
+          "slug": "sosenskoe"
+        }
+      },
+      {
+        "id": 11826778,
+
+        "name": "Федеральное государственное бюджетное учреждение «Национальный медицинский исследовательский центр хирургии им. А.В. Вишневского» Министерства здравоохранения Российской Федерации",
+        "point": { "lon": 37.62695, "lat": 55.724293 },
+        "phones": ["+7499236729", "+7499236506"],
+        "main_address": "г. Москва, Большая Серпуховская улица, д.27",
+        "type": {
+          "name": "Больницы специализированные",
+          "id": 91,
+          "slug": "bolnitsy-spetsializirovannie"
+        },
+        "subway_stations": [
+          {
+            "act": true,
+            "distance": 0.756,
+            "minutes": 9,
+            "name": "Серпуховская",
+            "id": 525,
+            "priority": 0,
+            "subway_lines": [
+              { "color": "ADACAC", "name": "Серпуховско-Тимирязевская" }
+            ],
+            "slug": "serpuhovskaya"
+          },
+          {
+            "act": true,
+            "distance": 0.756,
+            "minutes": 9,
+            "name": "Добрынинская",
+            "id": 526,
+            "priority": 0,
+            "subway_lines": [{ "color": "915133", "name": "Кольцевая" }],
+            "slug": "dobryninskaya"
+          },
+          {
+            "act": true,
+            "distance": 1.418,
+            "minutes": 17,
+            "name": "Павелецкая",
+            "id": 527,
+            "priority": 0,
+            "subway_lines": [
+              { "color": "4FB04F", "name": "Замоскворецкая" },
+              { "color": "915133", "name": "Кольцевая" }
+            ],
+            "slug": "paveleckaya"
+          },
+          {
+            "act": true,
+            "distance": 1.675,
+            "minutes": 20,
+            "name": "Октябрьская",
+            "id": 394,
+            "priority": 0,
+            "subway_lines": [
+              { "color": "F07E24", "name": "Калужско-Рижская" },
+              { "color": "915133", "name": "Кольцевая" }
+            ],
+            "slug": "oktyabrskaya"
+          },
+          {
+            "act": true,
+            "distance": 1.822,
+            "minutes": 22,
+            "name": "Шаболовская",
+            "id": 507,
+            "priority": 0,
+            "subway_lines": [{ "color": "F07E24", "name": "Калужско-Рижская" }],
+            "slug": "shabolovskaya"
+          }
+        ],
+        "district": {
+          "name": "Замоскворечье",
+          "id": 70,
+          "slug": "rayon-zamoskvoreche"
+        }
+      }
+    ],
+  "errors": []
+}

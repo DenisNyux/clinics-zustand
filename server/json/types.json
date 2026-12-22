@@ -1,0 +1,31 @@
+{
+  "code": "SUCCESS",
+  "data": [
+    {
+      "name": "Городская поликлиника",
+      "id": 39,
+      "slug": "gorodskie-polikliniki"
+    },
+    {
+      "name": "Детская городская поликлиника",
+      "id": 40,
+      "slug": "detskie-gorodskie-polikliniki"
+    },
+    {
+      "name": "Женская консультация",
+      "id": 46,
+      "slug": "zhenskie-konsultatsii"
+    },
+    {
+      "name": "Центры медицинские",
+      "id": 103,
+      "slug": "tsentry-meditsinskie"
+    },
+    {
+      "name": "Больницы специализированные",
+      "id": 91,
+      "slug": "bolnitsy-spetsializirovannie"
+    }
+  ],
+  "errors": []
+}

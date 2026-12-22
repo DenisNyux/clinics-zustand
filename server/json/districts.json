@@ -1,0 +1,28 @@
+{
+  "code": "SUCCESS",
+  "data": [
+    { "name": "Солнцево", "id": 107, "slug": "rayon-solncevo" },
+    {
+      "name": "Тимирязевский",
+      "id": 47,
+      "slug": "timiryazevskiy-rayon"
+    },
+    { "name": "Сокол", "id": 40, "slug": "rayon-sokol" },
+    {
+      "name": "Новокосино",
+      "id": 103246090,
+      "slug": "novokosino"
+    },
+    {
+      "name": "Сосенское",
+      "id": 103336090,
+      "slug": "sosenskoe"
+    },
+    {
+      "name": "Замоскворечье",
+      "id": 70,
+      "slug": "rayon-zamoskvoreche"
+    }
+  ],
+  "errors": []
+}

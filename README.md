@@ -8,7 +8,7 @@
 - Фильтры: тип, район, метро
 - Страница детальной информации по каждому учреждению
 - Синхронизация URL и фильтра по типу
-- Express mock-бэкенд 
+- Бэкенд на Express и SQLite
 
 ## Стек
 
@@ -17,32 +17,52 @@
 - TypeScript
 - Zustand (управление состоянием)
 - CSS Modules
-- Express (mock-сервер)
+- Express + SQLite (node:sqlite)
 
 ## Запуск
 
-Требуется Node.js (по требованиям Next 16) и Yarn.
+Требуется Node.js 24 и Yarn.
 
 ```bash
 yarn install
 yarn dev
 ```
 
-`yarn dev` запускает одновременно Next.js (`http://localhost:3000`) и mock API (`http://localhost:3001`) через `concurrently`.
+`yarn dev` запускает одновременно Next.js (`http://localhost:3000`) и API (`http://localhost:3001`) через `concurrently`.
 
 ### Скрипты
 
-- `yarn dev` — Next.js + mock-сервер
+- `yarn dev` — Next.js + API
 - `yarn build` — production-сборка
 - `yarn start` — запуск production-сервера
 - `yarn lint` — ESLint
+- `yarn test` — HTTP-тесты API на временной базе SQLite в памяти
 
-## Mock API
+## API и база данных
+
+Для запуска только бэкенда с SQLite из корня проекта нужен Docker Compose.
+
+```bash
+docker compose up --build
+```
+
+В этом режиме фронт запускается отдельно командой `yarn next dev`. Команда `yarn dev` уже запускает свой API на том же порту.
+
+SQLite встроена в процесс API. При первом запуске сервер импортирует `server/json/*.json` одной транзакцией. Последующие запуски читают готовую базу. В Docker файл хранится в томе `clinics`, при локальном запуске — в `server/clinics.sqlite`.
 
 - Базовый URL: `http://localhost:3001/api`
 - Эндпоинты: `GET /institutions`, `GET /institutions/:id`, `GET /subway_stations`, `GET /types`, `GET /districts`
-- Данные хранятся в `server/json/*.json`
-- `GET /institutions` принимает query-параметры `type`, `district`, `subway`, `search` (фильтрация на сервере, не на фронтенде)
+- Фильтры списка объединяются в SQL через AND. Для `type`, `district` и `subway` передавайте положительные целые ID. Параметр `search` ищет подстроку в названии без учёта регистра, до 200 символов.
+- Пример запроса — `GET /api/institutions?type=39&district=107&subway=570&search=филиал`.
+- Формат ответа — `{ code, data, errors }`. Неверные, неизвестные и повторяющиеся параметры списка дают 400, отсутствующее учреждение — 404, внутренняя ошибка — 500.
+
+### Хранение и диагностика
+
+При первом запуске с предыдущей версией БД сервер переносит данные из `records` в отдельные таблицы учреждений, типов, районов и станций. Миграция выполняется в одной транзакции. Связи учреждений со станциями хранятся в `institution_stations`. Для фильтров по внешним ключам созданы индексы.
+
+`GET /api/health` проверяет чтение таблицы учреждений без искусственной задержки. При успехе возвращает 200, при ошибке БД — 503. Docker Compose проверяет этот адрес каждые 30 секунд. Статус виден в `docker compose ps`.
+
+Сервер пишет в stdout метод, путь без параметров поиска, HTTP-статус и время ответа. Для просмотра в Docker используйте `docker compose logs -f api`.
 
 ## Архитектура (Feature-Sliced Design)
 
